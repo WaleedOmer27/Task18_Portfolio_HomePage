@@ -1,0 +1,319 @@
+
+/* Base & variables */
+:root{
+  --bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --brand: #0ea5e9;     /* cyan-500 */
+  --brand-600:#0284c7;  /* cyan-600 */
+  --card:#f9fafb;
+  --border:#e5e7eb;
+  --shadow: rgba(2, 132, 199, 0.15);
+}
+:root.dark{
+  --bg:#0b0f14;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --brand:#38bdf8;
+  --brand-600:#0ea5e9;
+  --card:#10161d;
+  --border:#1f2937;
+  --shadow: rgba(56, 189, 248, 0.2);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background .25s ease, color .25s ease;
+}
+
+/* Navbar */
+.nav-bar{
+  position: sticky; top:0; z-index:1000;
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-content{
+  max-width: 1200px; margin:auto;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding: .9rem 1rem;
+}
+.logo{font-weight:800; color:var(--brand); text-decoration:none}
+.nav-links{list-style:none; display:flex; gap:1rem}
+.nav-links a{
+  text-decoration:none; color:var(--text); padding:.35rem .6rem; border-radius:.5rem;
+  transition: color .2s, background .2s;
+}
+.nav-links a:hover, .nav-links a.active{
+  background: color-mix(in oklab, var(--brand) 12%, transparent);
+  color: var(--brand-600);
+}
+.nav-actions{display:flex; align-items:center; gap:.5rem}
+#darkToggle{
+  border:1px solid var(--border);
+  background: var(--bg); color:var(--text);
+  padding:.35rem .6rem; border-radius:.6rem; cursor:pointer;
+}
+.hamburger{display:none; background:none; border:none; cursor:pointer; padding:.25rem}
+.hamburger span{display:block; width:24px; height:2px; background:var(--text); margin:4px 0; border-radius:2px}
+
+/* Mobile nav */
+@media (max-width: 768px){
+  .hamburger{display:block}
+  .nav-links{
+    position:absolute; right:1rem; top:64px; width:min(260px, 90vw);
+    flex-direction:column; background: var(--bg); border:1px solid var(--border);
+    padding: .8rem; border-radius:.8rem; box-shadow: 0 10px 24px var(--shadow);
+    opacity:0; transform: translateY(-8px); pointer-events:none; transition: all .2s ease;
+  }
+  .nav-links.active{opacity:1; transform: translateY(0); pointer-events:auto}
+}
+
+/* Hero */
+.hero{
+  max-width: 980px; margin: 3rem auto 1.5rem; text-align:center; padding: 0 1rem;
+}
+.hero h1{font-size: clamp(2rem, 4vw, 3rem); letter-spacing:.3px}
+.hero p{color: var(--muted); margin-top:.5rem}
+.btn{
+  display:inline-block; margin-top:1rem; padding:.7rem 1.2rem; border-radius:.7rem;
+  background: var(--brand); color:white; text-decoration:none; font-weight:600;
+  transition: transform .15s ease, background .2s ease; will-change: transform;
+}
+.btn:hover{transform: translateY(-1px); background: var(--brand-600)}
+
+/* Filters */
+.filters{display:flex; justify-content:center; gap:.6rem; padding: 1.2rem 1rem}
+.filter-btn{
+  border:1px solid var(--border); background: var(--bg); color:var(--text);
+  padding:.45rem .9rem; border-radius:.7rem; cursor:pointer; transition: all .2s ease;
+}
+.filter-btn:hover{border-color: var(--brand)}
+.filter-btn.active{background: color-mix(in oklab, var(--brand) 15%, var(--bg)); border-color: var(--brand); color: var(--brand-600)}
+
+/* Portfolio Grid */
+.portfolio{
+  max-width: 1200px; margin: 0 auto; padding: 1rem;
+  display:grid; gap:1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.card{
+  background: var(--card); border:1px solid var(--border); border-radius: 14px;
+  overflow:hidden; box-shadow: 0 8px 24px -12px var(--shadow);
+  transform: translateZ(0);
+  transition: transform .25s ease, box-shadow .25s ease, opacity .2s ease;
+  opacity:1;
+}
+.card img{display:block; width:100%; height:170px; object-fit:cover}
+.card h3{font-size:1.05rem; padding:.9rem 1rem .2rem}
+.card p{color:var(--muted); padding:0 1rem .8rem}
+.card:hover{transform: translateY(-6px); box-shadow: 0 18px 40px -18px var(--shadow)}
+.card-actions{display:flex; gap:.5rem; padding: 0 1rem 1rem}
+.btn-sm{
+  display:inline-block; padding:.48rem .8rem; border-radius:.6rem; font-weight:600;
+  background: var(--brand); color:#fff; border:none; cursor:pointer; text-decoration:none;
+  transition: background .2s ease, transform .15s ease;
+}
+.btn-sm:hover{background: var(--brand-600); transform: translateY(-1px)}
+.btn-sm.outline{
+  background: transparent; color: var(--brand-600);
+  border:1px solid color-mix(in oklab, var(--brand) 45%, var(--border));
+}
+.btn-sm.outline:hover{background: color-mix(in oklab, var(--brand) 12%, transparent)}
+
+/* Smooth filtering animation */
+.card.hiding{opacity:0; transform: scale(.96)}
+.card.hidden{display:none}
+
+/* CTA */
+.cta{
+  text-align:center; padding: 3rem 1rem; margin: 2rem auto 3rem; max-width: 800px;
+  background: color-mix(in oklab, var(--brand) 8%, var(--card));
+  border:1px solid var(--border); border-radius: 16px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;  /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal.show {
+  display: flex;  /* flex makes dialog centered */
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-dialog {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  padding: 1.5rem;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  z-index: 10;
+  animation: zoomIn 0.3s ease;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+
+.modal-img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.modal-dialog h3 {
+  padding-top: 0.5rem;
+}
+
+.modal-dialog p {
+  color: var(--muted);
+  margin: 0.5rem 0 1rem;
+}
+
+.modal-actions {
+  margin-top: 1rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.modal-close:hover {
+  background: color-mix(in oklab, var(--brand) 12%, transparent);
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive tweaks */
+@media (min-width: 1201px){
+  .portfolio{gap:1.25rem}
+}
+
+/* About */
+.about {
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 1rem;
+}
+.about-content {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.about-img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--brand);
+}
+.about h2 {
+  margin-bottom: .5rem;
+}
+
+/* Contact */
+.contact {
+  max-width: 800px;
+  margin: 3rem auto;
+  text-align: center;
+  padding: 1rem;
+}
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: .8rem;
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: var(--card);
+  color: var(--text);
+}
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.socials a {
+  margin: 0 .5rem;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--brand);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: .8rem;
+}
+.footer-links a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+/* Back to Top */
+#backToTop {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all .3s ease;
+}
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+}

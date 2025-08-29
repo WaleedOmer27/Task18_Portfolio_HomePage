@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services & Portfolio</title>
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav-bar">
+    <div class="nav-content">
+      <a href="#hero" class="logo">MyPortfolio</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="hero" data-aos="fade-up">
+    <h1>Services & Portfolio</h1>
+    <p>I craft responsive, fast, and delightful web experiences.</p>
+    <a href="#portfolio" class="btn">View My Work</a>
+  </header>
+
+  <!-- About -->
+  <section class="about" id="about" data-aos="fade-up">
+    <div class="about-content">
+      <img src="img/pfp.jpeg" alt="Profile" class="about-img">
+      <div>
+        <h2>About Me</h2>
+        <p>
+          Hi! I'm a passionate web developer who loves building accessible,
+          user-friendly, and performant web applications. My background spans
+          design, development, and a curiosity to explore new tech.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters" data-aos="fade-up" aria-label="Project Filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="web">Web</button>
+    <button class="filter-btn" data-filter="design">Design</button>
+    <button class="filter-btn" data-filter="app">App</button>
+  </section>
+
+  <!-- Portfolio Grid -->
+  <section class="portfolio" id="portfolio" aria-label="Projects Grid">
+    <!-- Card 1 -->
+    <article class="card" data-category="web" data-title="Personal Portfolio" data-image="img/p1.jpeg" data-demo="https://example.com/demo1" data-long="A modern, accessible personal site with blog and projects.">
+      <img src="img/p1.jpeg" alt="Personal Portfolio preview">
+      <h3>Personal Portfolio</h3>
+      <p>Modern personal site with blog & projects.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo1" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card" data-category="web" data-title="E-commerce UI" data-image="img/p2.jpeg" data-demo="https://example.com/demo2" data-long="High-performance storefront with cart and checkout flow.">
+      <img src="img/p2.jpeg" alt="E-commerce UI preview">
+      <h3>E-commerce UI</h3>
+      <p>Snappy storefront with cart & checkout.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo2" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card" data-category="design" data-title="Brand Kit" data-image="img/p3.jpg" data-demo="https://example.com/demo3" data-long="Logo, color system, and component library for consistent branding.">
+      <img src="img/p3.jpg" alt="Brand kit preview">
+      <h3>Brand Kit</h3>
+      <p>Logo & design system for brands.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo3" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="card" data-category="app" data-title="Productivity App" data-image="img/p4.jpeg" data-demo="https://example.com/demo4" data-long="Cross-platform task manager with offline support and sync.">
+      <img src="img/p4.jpeg" alt="Productivity app preview">
+      <h3>Productivity App</h3>
+      <p>Tasks, reminders & offline sync.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo4" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="card" data-category="design" data-title="UI Dashboard" data-image="img/p5.jpeg" data-demo="https://example.com/demo5" data-long="Analytics dashboard with charts and custom widgets.">
+      <img src="img/p5.jpeg" alt="Dashboard preview">
+      <h3>UI Dashboard</h3>
+      <p>Analytics with charts & widgets.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo5" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="card" data-category="web" data-title="Landing Page" data-image="img/p6.jpeg" data-demo="https://example.com/demo6" data-long="Conversion-focused landing page with A/B tested hero.">
+      <img src="img/p6.jpeg" alt="Landing page preview">
+      <h3>Landing Page</h3>
+      <p>Conversion-focused marketing page.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo6" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+    <!-- Card 7 -->
+    <article class="card" data-category="app" data-title="Finance Tracker" data-image="img/p7.jpg" data-demo="https://example.com/demo7" data-long="Personal finance app with budgets, goals, and charts.">
+      <img src="img/p7.jpg" alt="Finance tracker preview">
+      <h3>Finance Tracker</h3>
+      <p>Budgets, goals & charts.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo7" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+    <!-- Card 8 -->
+    <article class="card" data-category="design" data-title="Illustration Set" data-image="img/p8.png" data-demo="https://example.com/demo8" data-long="Custom illustration pack for marketing and onboarding.">
+      <img src="img/p8.png" alt="Illustration set preview">
+      <h3>Illustration Set</h3>
+      <p>Custom art for marketing.</p>
+      <div class="card-actions">
+        <a href="https://example.com/demo8" target="_blank" class="btn-sm">Demo</a>
+        <button class="btn-sm outline more-btn">More Info</button>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta" data-aos="zoom-in">
+    <h2>Got a project in mind?</h2>
+    <p>Let’s build something great together.</p>
+    <a href="#contact" class="btn">Contact Me</a>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" data-aos="fade-up">
+    <h2>Contact Me</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <div class="socials">
+      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="#" aria-label="GitHub">💻</a>
+      <a href="#" aria-label="LinkedIn">🔗</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>© 2025 MyPortfolio. All rights reserved.</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog" role="document" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <img id="modalImg" class="modal-img" alt="Project preview" />
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-actions">
+        <a id="modalDemo" class="btn-sm" target="_blank" rel="noopener">View Demo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
